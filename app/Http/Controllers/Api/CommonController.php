@@ -8,6 +8,7 @@ use App\Http\Resources\VehicleTypeResource;
 use App\Models\VehicleType;
 use App\Models\VehicleTypeClickLogs;
 use App\Traits\SendResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class CommonController extends Controller
@@ -33,5 +34,20 @@ class CommonController extends Controller
             ],
             200
         );
+    }
+
+    public function updateCount(Request $request)
+    {
+        $vehicleType = VehicleType::find($request->vehicle_type_id);
+        if (!$vehicleType) {
+            return $this->sendResponse('Vehicle type not found.', (object)[], 404);
+        }
+
+        VehicleTypeClickLogs::create([
+            "user_id" => Auth::id(),
+            "vehicle_type_id" => $request->vehicle_type_id
+        ]);
+
+        return $this->sendResponse('Count save successfully.', (object)[], 200);
     }
 }

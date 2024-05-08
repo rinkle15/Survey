@@ -23,5 +23,6 @@ Route::group(['prefix' => 'v1', 'namespace' => 'Api', 'as' => 'api.'], function 
         Route::get('logout', [LoginController::class, 'logout']);
 
         Route::get('dashboard', [CommonController::class, 'dashboard']);
+        Route::post('update-count', [CommonController::class, 'updateCount']);
     });
 });
