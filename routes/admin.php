@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\VehicleTypeController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['as' => 'admin.'], function () {
@@ -16,5 +17,8 @@ Route::group(['as' => 'admin.'], function () {
 
         Route::resource('users', UserController::class);
         Route::get('users/list', [UserController::class, 'show'])->name('users.list');
+
+        Route::resource('vehicle-types', VehicleTypeController::class);
+        Route::get('vehicle-types/list', [VehicleTypeController::class, 'show'])->name('vehicle-types.list');
     });
 });

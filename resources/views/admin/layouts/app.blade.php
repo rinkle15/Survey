@@ -45,7 +45,8 @@
             <li class="nav-item {{ isset($page) && $page == 'dashboard' ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
+                    <span>Dashboard</span>
+                </a>
             </li>
 
             <!-- Divider -->
@@ -55,9 +56,19 @@
             <li class="nav-item {{ isset($page) && $page == 'users' ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('admin.users.index') }}">
                     <i class="fas fa-fw fa-users"></i>
-                    <span>Users</span></a>
+                    <span>Users</span>
+                </a>
             </li>
-            <hr class="sidebar-divider">
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item {{ isset($page) && $page == 'vehicle_types' ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('admin.vehicle-types.index') }}">
+                    <i class="fas fa-fw fa-car"></i>
+                    <span>Vehicle Types</span>
+                </a>
+            </li>
+            <hr class="sidebar-divider my-0">
 
 
         </ul>
