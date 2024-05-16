@@ -20,6 +20,7 @@ class CreateLoginLogsTable extends Migration
             $table->double('latitude')->nullable();
             $table->double('longitude')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

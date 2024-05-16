@@ -26,6 +26,7 @@ class CreateUsersTable extends Migration
             $table->boolean('is_active')->default(true);
             $table->enum('role', ['admin', 'user'])->default('user')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         User::create([

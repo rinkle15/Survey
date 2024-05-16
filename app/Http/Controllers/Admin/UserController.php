@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
+use App\Models\LoginLog;
 use App\Models\User;
+use App\Models\VehicleTypeClickLogs;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Str;
@@ -29,6 +32,14 @@ class UserController extends Controller
                             <span class="btn btn-sm btn-danger" onclick="deleteData(' . $user->id . ')">
                                 <i class="fa fa-trash"></i>
                             </span>
+                            <br>
+                            <a href="' . route('admin.users.loginLogPage', $user->id) . '" class="btn btn-sm btn-primary mt-1" >
+                                Login Logs
+                            </a>
+                            <br>
+                            <a href="' . route('admin.users.clickLogPage', $user->id) . '" class="btn btn-sm btn-primary mt-1" >
+                                Click Logs
+                            </a>
                         </div>';
             })
             ->editColumn('status', function (User $user) {
@@ -87,5 +98,69 @@ class UserController extends Controller
     {
         User::whereId($id)->delete();
         return response()->json(['message' => 'User delete successfully.'], 200);
+    }
+
+    public function loginLogPage($user_id)
+    {
+        $page = "users";
+        $user = User::find($user_id);
+        return view('admin.users.login_logs', compact('page', 'user'));
+    }
+
+    public function loginLogList(Request $request, $user_id)
+    {
+        return DataTables::of(LoginLog::whereUserId($user_id)->get())
+            ->addIndexColumn()
+            ->editColumn('action', function (LoginLog $loginLog) {
+                return '<div class="">
+                            <span class="btn btn-sm btn-danger" onclick="deleteData(' . $loginLog->id . ')">
+                                <i class="fa fa-trash"></i>
+                            </span>
+                            <br>
+                        </div>';
+            })
+            ->editColumn('created_at', function (LoginLog $loginLog) {
+                return $loginLog->created_at->format("d M, Y H:m:s");
+            })
+            ->rawColumns(['action'])
+            ->make(true);
+    }
+
+    public function loginLogDelete($id)
+    {
+        LoginLog::whereId($id)->delete();
+        return response()->json(['message' => 'Log deleted successfully.'], 200);
+    }
+
+    public function clickLogPage($user_id)
+    {
+        $page = "users";
+        $user = User::find($user_id);
+        return view('admin.users.click_logs', compact('page', 'user'));
+    }
+
+    public function clickLogList(Request $request, $user_id)
+    {
+        return DataTables::of(VehicleTypeClickLogs::with(['vehicle_type'])->whereUserId($user_id)->get())
+            ->addIndexColumn()
+            ->editColumn('action', function (VehicleTypeClickLogs $vehicleTypeClickLogs) {
+                return '<div class="">
+                            <span class="btn btn-sm btn-danger" onclick="deleteData(' . $vehicleTypeClickLogs->id . ')">
+                                <i class="fa fa-trash"></i>
+                            </span>
+                            <br>
+                        </div>';
+            })
+            ->editColumn('created_at', function (VehicleTypeClickLogs $vehicleTypeClickLogs) {
+                return $vehicleTypeClickLogs->created_at->format("d M, Y H:m:s");
+            })
+            ->rawColumns(['action'])
+            ->make(true);
+    }
+
+    public function clickLogDelete($id)
+    {
+        VehicleTypeClickLogs::whereId($id)->delete();
+        return response()->json(['message' => 'Log deleted successfully.'], 200);
     }
 }

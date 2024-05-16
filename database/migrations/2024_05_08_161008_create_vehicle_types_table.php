@@ -18,6 +18,7 @@ class CreateVehicleTypesTable extends Migration
             $table->string("name");
             $table->string("icon")->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -18,6 +18,7 @@ class CreateVehicleTypeClickLogsTable extends Migration
             $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreignId('vehicle_type_id')->references('id')->on('vehicle_types')->onDelete('cascade');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
