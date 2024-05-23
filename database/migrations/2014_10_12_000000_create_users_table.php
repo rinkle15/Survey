@@ -25,6 +25,7 @@ class CreateUsersTable extends Migration
             $table->string('password')->nullable();
             $table->boolean('is_active')->default(true);
             $table->enum('role', ['admin', 'user'])->default('user')->nullable();
+            $table->boolean("is_guest_user")->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

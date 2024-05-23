@@ -20,7 +20,8 @@ class User extends Authenticatable
         'location',
         'password',
         'role',
-        'is_active'
+        'is_guest_user',
+        'is_active',
     ];
 
     public function findForPassport($identifier)

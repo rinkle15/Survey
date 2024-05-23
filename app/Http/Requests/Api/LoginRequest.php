@@ -23,9 +23,13 @@ class LoginRequest extends FormRequest
      */
     public function rules()
     {
-        return [
-            "uq_number" => "required",
-            "password" => "required"
-        ];
+        if (!$this->is_guest_user) {
+            return [
+                "uq_number" => "required",
+                "password" => "required"
+            ];
+        }
+
+        return [];
     }
 }
