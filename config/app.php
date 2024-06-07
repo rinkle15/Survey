@@ -179,6 +179,8 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
 
+        // Other service providers
+        Maatwebsite\Excel\ExcelServiceProvider::class,
     ],
 
     /*
@@ -235,6 +237,9 @@ return [
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
         'FCM' => LaravelFCM\Facades\FCM::class,
         'FCMGroup' => LaravelFCM\Facades\FCMGroup::class, // Optional
+
+        // Other aliases
+        'Excel' => Maatwebsite\Excel\Facades\Excel::class,
     ],
 
 ];

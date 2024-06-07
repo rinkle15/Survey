@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\LoginLogExport;
+use App\Exports\VehicleTypeClickLogExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
 use App\Models\LoginLog;
@@ -11,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class UserController extends Controller
 {
@@ -26,20 +29,17 @@ class UserController extends Controller
             ->addIndexColumn()
             ->editColumn('action', function (User $user) {
                 return '<div class="">
-                            <a href="' . route('admin.users.edit', $user->id) . '" class="btn btn-sm btn-primary" >
-                                <i class="fa fa-edit"></i>
-                            </a>
-                            <span class="btn btn-sm btn-danger" onclick="deleteData(' . $user->id . ')">
-                                <i class="fa fa-trash"></i>
-                            </span>
-                            <br>
-                            <a href="' . route('admin.users.loginLogPage', $user->id) . '" class="btn btn-sm btn-primary mt-1" >
-                                Login Logs
-                            </a>
-                            <br>
-                            <a href="' . route('admin.users.clickLogPage', $user->id) . '" class="btn btn-sm btn-primary mt-1" >
-                                Click Logs
-                            </a>
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    &#8230;
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    <a class="dropdown-item" href="' . route('admin.users.edit', $user->id) . '">Edit</a>
+                                    <a class="dropdown-item disabled-link" href="#" onclick="deleteData(' . $user->id . ')">Delete</a>
+                                    <a class="dropdown-item" href="' . route('admin.users.loginLogPage', $user->id) . '">Login Logs</a>
+                                    <a class="dropdown-item" href="' . route('admin.users.clickLogPage', $user->id) . '">Click Logs</a>
+                                </div>
+                            </div>
                         </div>';
             })
             ->editColumn('status', function (User $user) {
@@ -132,6 +132,13 @@ class UserController extends Controller
         return response()->json(['message' => 'Log deleted successfully.'], 200);
     }
 
+    public function loginLogCSV($user_id)
+    {
+        $user = User::find($user_id);
+        $filters = ['user_id' => $user_id,];
+        return Excel::download(new LoginLogExport($filters), "$user->uq_number-login-logs.csv");
+    }
+
     public function clickLogPage($user_id)
     {
         $page = "users";
@@ -162,5 +169,12 @@ class UserController extends Controller
     {
         VehicleTypeClickLogs::whereId($id)->delete();
         return response()->json(['message' => 'Log deleted successfully.'], 200);
+    }
+
+    public function clickLogCSV($user_id)
+    {
+        $user = User::find($user_id);
+        $filters = ['user_id' => $user_id,];
+        return Excel::download(new VehicleTypeClickLogExport($filters), "$user->uq_number-click-logs.csv");
     }
 }

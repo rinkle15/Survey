@@ -21,7 +21,7 @@
         <div class="content-wrapper">
             <div class="card">
                 <div class="card-head px-4 pt-3">
-
+                    <a class="btn btn-success" href="{{ route('admin.users.loginLogCSV', $user->id) }}">Export CSV</a>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
