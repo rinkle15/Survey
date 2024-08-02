@@ -33,7 +33,16 @@ class LoginLogExport implements FromCollection, WithHeadings, ShouldAutoSize
             $query->where('user_id', $this->filters['user_id']);
         }
 
-        return $query->select($this->columns)->orderby('id', 'asc')->get();
+        $data = $query->select($this->columns)->orderby('id', 'asc')->get();
+
+        // Add sequential index
+        $indexedData = $data->map(function ($item, $key) {
+            unset($item->id);
+            $item->created_at = $item->created_at->setTimezone('Asia/Kolkata')->format("d-m-Y H:m:s");
+            return collect(['index' => $key + 1])->merge($item);
+        });
+
+        return $indexedData;
     }
 
     /**

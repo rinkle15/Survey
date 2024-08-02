@@ -35,7 +35,18 @@ class VehicleTypeClickLogExport implements FromCollection, WithHeadings, ShouldA
         // Join the profiles table
         $query->leftJoin('vehicle_types', 'vehicle_types.id', '=', 'vehicle_type_click_logs.vehicle_type_id');
 
-        return $query->select($this->columns)->orderby('id', 'asc')->get();
+        $data = $query->select($this->columns)->orderby('id', 'asc')->get();
+
+        // Add sequential index
+        $indexedData = $data->map(function ($item, $key) {
+            unset($item->id);
+            $item->created_at = $item->created_at->setTimezone('Asia/Kolkata')->format("d-m-Y H:m:s");
+            return collect(['index' => $key + 1])->merge($item);
+        });
+
+        return $indexedData;
+
+        // return $query->select($this->columns)->orderby('id', 'asc')->get();
     }
 
     /**
