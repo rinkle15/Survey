@@ -120,7 +120,7 @@ class UserController extends Controller
                         </div>';
             })
             ->editColumn('created_at', function (LoginLog $loginLog) {
-                return $loginLog->created_at->setTimezone('Asia/Kolkata')->format("d M, Y H:m:s");
+                return $loginLog->created_at->setTimezone('Asia/Kolkata')->format("d M, Y H:i:s");
             })
             ->rawColumns(['action'])
             ->make(true);
@@ -159,7 +159,7 @@ class UserController extends Controller
                         </div>';
             })
             ->editColumn('created_at', function (VehicleTypeClickLogs $vehicleTypeClickLogs) {
-                return $vehicleTypeClickLogs->created_at->setTimezone('Asia/Kolkata')->format("d M, Y H:m:s");
+                return $vehicleTypeClickLogs->created_at->setTimezone('Asia/Kolkata')->format("d M, Y H:i:s");
             })
             ->rawColumns(['action'])
             ->make(true);

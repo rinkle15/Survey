@@ -14,7 +14,11 @@ class LoginLogExport implements FromCollection, WithHeadings, ShouldAutoSize
     protected $columns;
 
     public function __construct(array $filters = [], array $columns = [
-        'id', 'location', 'latitude', 'longitude', 'created_at'
+        'id',
+        'location',
+        'latitude',
+        'longitude',
+        'created_at'
     ])
     {
         $this->filters = $filters;
@@ -38,7 +42,7 @@ class LoginLogExport implements FromCollection, WithHeadings, ShouldAutoSize
         // Add sequential index
         $indexedData = $data->map(function ($item, $key) {
             unset($item->id);
-            $item->created_at = $item->created_at->setTimezone('Asia/Kolkata')->format("d-m-Y H:m:s");
+            $item->created_at = $item->created_at->setTimezone('Asia/Kolkata')->format("d-m-Y H:i:s");
             return collect(['index' => $key + 1])->merge($item);
         });
 

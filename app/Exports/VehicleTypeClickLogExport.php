@@ -13,7 +13,9 @@ class VehicleTypeClickLogExport implements FromCollection, WithHeadings, ShouldA
     protected $columns;
 
     public function __construct(array $filters = [], array $columns = [
-        'vehicle_type_click_logs.id', 'vehicle_types.name', 'vehicle_type_click_logs.created_at'
+        'vehicle_type_click_logs.id',
+        'vehicle_types.name',
+        'vehicle_type_click_logs.created_at'
     ])
     {
         $this->filters = $filters;
@@ -40,7 +42,7 @@ class VehicleTypeClickLogExport implements FromCollection, WithHeadings, ShouldA
         // Add sequential index
         $indexedData = $data->map(function ($item, $key) {
             unset($item->id);
-            $item->created_at = $item->created_at->setTimezone('Asia/Kolkata')->format("d-m-Y H:m:s");
+            $item->created_at = $item->created_at->setTimezone('Asia/Kolkata')->format("d-m-Y H:i:s");
             return collect(['index' => $key + 1])->merge($item);
         });
 
