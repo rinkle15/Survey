@@ -22,7 +22,9 @@ class VehicleTypeController extends Controller
         $column = $request->columns[$request->order[0]['column']]["name"];
         $dir = $request->order[0]['dir'];
 
-        return DataTables::of(VehicleType::orderby($column, $dir)->get())
+        $query = new VehicleType();
+
+        return DataTables::of($query->orderBy($column, $dir))
             ->addIndexColumn()
             ->editColumn('action', function (VehicleType $vehicleType) {
                 return '<div class="">

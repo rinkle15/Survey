@@ -29,7 +29,9 @@ class UserController extends Controller
         $column = $request->columns[$request->order[0]['column']]["name"];
         $dir = $request->order[0]['dir'];
 
-        return DataTables::of(User::whereRole('user')->orderby($column, $dir)->get())
+        $query = User::whereRole('user');
+
+        return DataTables::of($query->orderBy($column, $dir))
             ->addIndexColumn()
             ->editColumn('action', function (User $user) {
                 return '<div class="">
@@ -116,7 +118,9 @@ class UserController extends Controller
         $column = $request->columns[$request->order[0]['column']]["name"];
         $dir = $request->order[0]['dir'];
 
-        return DataTables::of(LoginLog::whereUserId($user_id)->orderby($column, $dir)->get())
+        $query = LoginLog::whereUserId($user_id);
+
+        return DataTables::of($query->orderBy($column, $dir))
             ->addIndexColumn()
             ->editColumn('action', function (LoginLog $loginLog) {
                 return '<div class="">
@@ -158,7 +162,9 @@ class UserController extends Controller
         $column = $request->columns[$request->order[0]['column']]["name"];
         $dir = $request->order[0]['dir'];
 
-        return DataTables::of(VehicleTypeClickLogs::with(['vehicle_type'])->whereUserId($user_id)->orderby($column, $dir)->get())
+        $query = VehicleTypeClickLogs::with(['vehicle_type'])->whereUserId($user_id);
+
+        return DataTables::of($query->orderBy($column, $dir))
             ->addIndexColumn()
             ->editColumn('action', function (VehicleTypeClickLogs $vehicleTypeClickLogs) {
                 return '<div class="">
