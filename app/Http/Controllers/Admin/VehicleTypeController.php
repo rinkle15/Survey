@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreVehicleTypeRequest;
 use App\Models\VehicleType;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -16,9 +17,12 @@ class VehicleTypeController extends Controller
         return view('admin.vehicle_types.index', compact('page'));
     }
 
-    public function show()
+    public function show(Request $request)
     {
-        return DataTables::of(VehicleType::get())
+        $column = $request->columns[$request->order[0]['column']]["name"];
+        $dir = $request->order[0]['dir'];
+
+        return DataTables::of(VehicleType::orderby($column, $dir)->get())
             ->addIndexColumn()
             ->editColumn('action', function (VehicleType $vehicleType) {
                 return '<div class="">
