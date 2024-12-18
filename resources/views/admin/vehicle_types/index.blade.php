@@ -55,10 +55,11 @@
             serverSide: true,
             retrieve: true,
             order: [
-                [0, 'desc']
+                [3, 'desc']
             ],
             ajax: "{{ route('admin.vehicle-types.list') }}",
             columns: [{
+                    name: 'created_at',
                     data: 'DT_RowIndex',
                     orderable: false,
                     searchable: false

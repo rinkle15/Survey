@@ -89,6 +89,7 @@
                 {
                     data: 'status',
                     name: 'status',
+                    searchable: false
                 },
                 {
                     data: 'created_at',
