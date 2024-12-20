@@ -8,10 +8,8 @@ use App\Http\Resources\VehicleTypeResource;
 use App\Models\VehicleType;
 use App\Models\VehicleTypeClickLogs;
 use App\Traits\SendResponse;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 
 class CommonController extends Controller
 {
@@ -40,7 +38,6 @@ class CommonController extends Controller
 
     public function updateCount(Request $request)
     {
-        Log::alert(Carbon::now());
         $vehicleType = VehicleType::find($request->vehicle_type_id);
         if (!$vehicleType) {
             return $this->sendResponse('Vehicle type not found.', (object)[], 404);
